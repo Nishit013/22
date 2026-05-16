@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envision Bharat — AI Software Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020205;
+    --surface: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.08);
+    --primary: #7c4dff;
+    --accent: #00e5ff;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --font: 'Inter', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  /* Subtle tech grid */
+  body::before {
+    content:''; position:fixed; inset:0; z-index:-2;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(circle at center, black 30%, transparent 80%);
+    pointer-events:none;
+  }
+
+  /* Floating gradient orbs */
+  .orb { position:fixed; border-radius:50%; filter:blur(90px); opacity:0.25; z-index:-3; pointer-events:none; }
+  .orb-1 { width:700px; height:700px; background:radial-gradient(circle, var(--primary), transparent 70%); top:-5%; left:-5%; animation:drift 18s infinite alternate ease-in-out; }
+  .orb-2 { width:600px; height:600px; background:radial-gradient(circle, var(--accent), transparent 70%); bottom:-10%; right:-10%; animation:drift 22s infinite alternate-reverse ease-in-out; }
+  .orb-3 { width:500px; height:500px; background:radial-gradient(circle, #ff4081, transparent 70%); top:40%; left:55%; animation:drift 20s infinite alternate ease-in-out; }
+  @keyframes drift { from { transform:translate(0,0) scale(1); } to { transform:translate(50px,80px) scale(1.1); } }
+
+  /* Navigation */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.2rem 5%;
+    background:rgba(2,2,5,0.5);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo {
+    font-family:var(--font-display); font-weight:700; font-size:1.3rem; letter-spacing:3px; text-transform:uppercase;
+    background:linear-gradient(90deg, #fff, var(--accent));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-weight:500; font-size:0.95rem; transition:color 0.3s; position:relative; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--accent); transition:width 0.3s; }
+  .nav-links a:hover { color:#fff; }
+  .nav-links a:hover::after { width:100%; }
+
+  /* Hero */
+  header {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    padding:0 1.5rem; position:relative;
+  }
+  .badge {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    padding:0.4rem 1rem; border-radius:999px;
+    border:1px solid rgba(0,229,255,0.2);
+    background:rgba(0,229,255,0.06);
+    color:var(--accent); font-size:0.75rem; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+    margin-bottom:1.5rem; animation:fadeIn 1s ease;
+  }
+  .badge::before { content:''; width:6px; height:6px; background:var(--accent); border-radius:50%; box-shadow:0 0 10px var(--accent); }
+  header h1 {
+    font-family:var(--font-display); font-size:clamp(2.8rem,7vw,6rem); font-weight:700; line-height:1.05; letter-spacing:-3px;
+    background:linear-gradient(180deg, #fff 30%, var(--primary) 70%, var(--accent) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:1.2rem; min-height:1.2em;
+  }
+  header p { font-size:clamp(1rem,2vw,1.35rem); color:var(--muted); max-width:650px; margin-bottom:2.5rem; animation:fadeIn 1.2s ease 0.2s both; }
+  .cta {
+    display:inline-block; padding:1rem 2.5rem; border-radius:999px;
+    background:linear-gradient(90deg, var(--primary), var(--accent));
+    color:#020205; font-weight:700; text-decoration:none; letter-spacing:0.5px;
+    box-shadow:0 0 30px rgba(124,77,255,0.25), inset 0 0 10px rgba(255,255,255,0.2);
+    transition:transform 0.3s, box-shadow 0.3s; border:none; cursor:pointer;
+    animation:fadeIn 1.2s ease 0.4s both;
+  }
+  .cta:hover { transform:translateY(-3px); box-shadow:0 15px 45px rgba(0,229,255,0.25), inset 0 0 10px rgba(255,255,255,0.3); }
+
+  /* Sections */
+  section { padding:6rem 5%; max-width:1200px; margin:0 auto; }
+  .section-title {
+    font-family:var(--font-display); font-size:2.2rem; font-weight:700; text-align:center; margin-bottom:4rem;
+    background:linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+
+  /* Stats */
+  .stats { display:flex; justify-content:center; gap:4rem; flex-wrap:wrap; margin-bottom:6rem; }
+  .stat { text-align:center; }
+  .stat h4 { font-family:var(--font-display); font-size:2.5rem; font-weight:700; background:linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat span { display:block; margin-top:0.25rem; color:var(--muted); font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; }
+
+  /* Product Cards */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:2rem; }
+  .card {
+    background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:2.5rem;
+    position:relative; overflow:hidden;
+    transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275), border-color 0.4s, box-shadow 0.4s;
+  }
+  .card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent); opacity:0; transition:opacity 0.4s;
+  }
+  .card:hover { transform:translateY(-10px); border-color:rgba(0,229,255,0.25); box-shadow:0 25px 70px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,229,255,0.04); }
+  .card:hover::before { opacity:1; }
+  .card:nth-child(1) .icon { color:#a78bfa; }
+  .card:nth-child(2) .icon { color:#38bdf8; }
+  .card:nth-child(3) .icon { color:#34d399; }
+  .icon { width:52px; height:52px; margin-bottom:1.5rem; }
+  .card h3 { font-family:var(--font-display); font-size:1.5rem; margin-bottom:0.75rem; color:#fff; display:flex; align-items:center; gap:0.75rem; }
+  .card p { color:var(--muted); font-size:0.95rem; line-height:1.7; }
+  .link-arrow { display:inline-flex; align-items:center; gap:0.4rem; margin-top:1.5rem; color:var(--accent); font-size:0.85rem; font-weight:600; text-decoration:none; opacity:0; transform:translateX(-10px); transition:opacity 0.3s, transform 0.3s; }
+  .card:hover .link-arrow { opacity:1; transform:translateX(0); }
+
+  /* Reveal */
+  .reveal { opacity:0; transform:translateY(50px); transition:opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.active { opacity:1; transform:translateY(0); }
+  .stagger-1 { transition-delay:0.1s; } .stagger-2 { transition-delay:0.2s; } .stagger-3 { transition-delay:0.3s; }
+
+  /* Footer */
+  footer { text-align:center; padding:4rem 1.5rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+  @media(max-width:768px){
+    .nav-links { gap:1.2rem; }
+    .stats { gap:2rem; }
+    section { padding:4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <nav>
+    <div class="logo">Envision Bharat</div>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#stats">Impact</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="badge">AI Software Innovation</div>
+    <h1 id="heroText">Envision Bharat</h1>
+    <p>Building the digital backbone of Bharat through intelligent POS systems, smart restaurant management, and adaptive educational AI.</p>
+    <a href="#products" class="cta">Explore the Ecosystem</a>
+  </header>
+
+  <section id="stats" aria-label="Impact Stats">
+    <div class="stats reveal">
+      <div class="stat"><h4>3</h4><span>Core Products</span></div>
+      <div class="stat"><h4>AI</h4><span>Native Stack</span></div>
+      <div class="stat"><h4>100%</h4><span>Cloud Ready</span></div>
+    </div>
+  </section>
+
+  <section id="products" aria-label="Products">
+    <h2 class="section-title reveal">Intelligent Platforms</h2>
+    <div class="grid">
+      <div class="card reveal stagger-1">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+        <h3>NexPOS</h3>
+        <p>Retail redefined. A cloud-native point-of-sale with real-time inventory intelligence, AI-powered demand forecasting, and unified omnichannel checkout.</p>
+        <span class="link-arrow">Learn more →</span>
+      </div>
+      <div class="card reveal stagger-2">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.375 15.104l.938 2.646.938-2.646a4.5 4.5 0 003.104-3.104l2.646.938-2.646-.938a4.5 4.5 0 00-3.104-3.104l-.938-2.646-.938 2.646a4.5 4.5 0 00-3.104 3.104l-2.646-.938 2.646.938a4.5 4.5 0 003.104 3.104z"/></svg>
+        <h3>KhaoJi</h3>
+        <p>Restaurant mastery at scale. Smart table ordering, voice-ready kitchen display systems, and AI-driven customer preference analytics.</p>
+        <span class="link-arrow">Learn more →</span>
+      </div>
+      <div class="card reveal stagger-3">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.499 5.221 50.57 50.57 0 00-2.658.813m0 0a50.697 50.697 0 011.987 3.87A48.633 48.633 0 0112 14.144a48.633 48.633 0 01-8.232-4.41 50.697 50.697 0 011.987-3.87zM12 14.144v4.902"/></svg>
+        <h3>OptoAI</h3>
+        <p>Education that adapts to you. Personalized learning paths, intelligent tutoring, and real-time comprehension mapping for every student.</p>
+        <span class="link-arrow">Learn more →</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p> Envision Bharat. All rights reserved. <br> <a href="mailto:hello@envisionbharat.ai" style="color:var(--muted); text-decoration:none;">hello@envisionbharat.ai</a></p>
+  </footer>
+
+  <script>
+    // Text scramble / decode effect for hero
+    const el = document.getElementById('heroText');
+    const final = el.textContent;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let iter = 0;
+    const interval = setInterval(() => {
+      el.textContent = final.split('').map((letter, idx) => {
+        if(idx < iter) return final[idx];
+        if(letter === ' ') return ' ';
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      if(iter >= final.length) clearInterval(interval);
+      iter += 1/2;
+    }, 50);
+
+    // Intersection Observer for scroll reveals
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
